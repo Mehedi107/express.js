@@ -1,20 +1,11 @@
-import app from './app';
-import { connectDB } from './config/mongodb';
+import app, { port } from "./app"
 
-const port = 5000;
+let server
 
-let server;
+const bootstrap = async () => {
+  server=app.listen(port, () => {
+    console.log(`✅ Example app listening on port ${port}`)
+  })
+}
 
-const startServer = async () => {
-  try {
-    await connectDB();
-
-    server = app.listen(port, () => {
-      console.log(`Example app listening on port ${port}`);
-    });
-  } catch (error) {
-    console.error('❌ Failed to start server:', error);
-  }
-};
-
-startServer();
+bootstrap();

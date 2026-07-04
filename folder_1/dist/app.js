@@ -3,14 +3,14 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.port = void 0;
 const express_1 = __importDefault(require("express"));
-const todo_route_1 = require("./todos/todo.route");
 const app = (0, express_1.default)();
-// Middleware to parse JSON body
-app.use(express_1.default.json());
-app.use('/todo', todo_route_1.todoRouter);
-app.use('/todos', todo_route_1.todoRouter);
+exports.port = 3000;
 app.get('/', (req, res) => {
-    res.send('Server is running...');
+    res.send('Hello World!');
+});
+app.listen(exports.port, () => {
+    console.log(`✅ Example app listening on port ${exports.port}`);
 });
 exports.default = app;
