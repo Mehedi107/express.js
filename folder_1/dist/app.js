@@ -25,6 +25,12 @@ app.post('/todo/create', (req, res) => {
     console.log(data);
     res.send('Todo created!');
 });
+// ✅ get single todo
+app.get('/todo/:id', (req, res) => {
+    console.log("From param: ", req.params);
+    console.log("From query: ", req.query);
+    res.send('Todo created!');
+});
 app.listen(exports.port, () => {
     console.log(`✅ Example app listening on port ${exports.port}`);
 });
