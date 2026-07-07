@@ -1,10 +1,29 @@
 import express, { Application, Request, Response } from 'express';
+import fs, { readFileSync } from 'fs'
+import { json } from 'stream/consumers';
+
 const app : Application = express()
-export const port = 3000
+export const port = 5000
 
+app.use(express.json())
+
+
+// ✅ root route
 app.get('/', (req: Request, res: Response) => {
+  res.send('Hi, I am learning Express.js')
+})
 
-  res.send('Hello World!')
+// ✅ get all todo
+app.get('/todos', (req: Request, res: Response) => {
+  const allTodo = readFileSync("./db/todosData.json", "utf-8");
+  console.log(allTodo);
+  res.json(allTodo)
+})
+// ✅ create todo
+app.post('/todo/create', (req: Request, res: Response) => {
+  const data = req.body
+  console.log(data)
+  res.send('Todo created!')
 })
 
 app.listen(port, () => {
