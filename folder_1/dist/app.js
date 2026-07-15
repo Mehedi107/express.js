@@ -9,6 +9,13 @@ const fs_1 = require("fs");
 const app = (0, express_1.default)();
 exports.port = 5000;
 app.use(express_1.default.json());
+const todosRoute = express_1.default.Router();
+app.use('/', todosRoute);
+todosRoute.get('/todos', (req, res) => {
+    const allTodo = (0, fs_1.readFileSync)("./db/todosData.json", "utf-8");
+    console.log('console from todos route');
+    res.json(allTodo);
+});
 // ✅ root route
 app.get('/', (req, res) => {
     res.send('Hi, I am learning Express.js');

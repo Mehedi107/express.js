@@ -7,6 +7,15 @@ export const port = 5000
 
 app.use(express.json())
 
+const todosRoute = express.Router()
+
+app.use('/', todosRoute)
+
+todosRoute.get('/todos', (req: Request, res: Response) => {
+  const allTodo = readFileSync("./db/todosData.json", "utf-8");
+  console.log('console from todos route');
+  res.json(allTodo)
+})
 
 // ✅ root route
 app.get('/', (req: Request, res: Response) => {
