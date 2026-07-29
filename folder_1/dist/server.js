@@ -34,8 +34,26 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 const app_1 = __importStar(require("./app"));
+const mongodb_1 = require("mongodb");
 let server;
+const uri = "mongodb+srv://todoAdmin:todoAdmin@cluster0.blfnk.mongodb.net/todoDB?appName=Cluster0";
+// Create a MongoClient with a MongoClientOptions object to set the Stable API version
+const client = new mongodb_1.MongoClient(uri, {
+    serverApi: {
+        version: mongodb_1.ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+    }
+});
 const bootstrap = async () => {
+    await client.connect();
+    console.log('✅ connected to mongodb...');
+    const db = client.db("todoDB");
+    const collection = db.collection('todos').insertOne({
+        title: 'mongodb',
+        description: 'mongodb learning...'
+    });
+    console.log("collection", collection);
     server = app_1.default.listen(app_1.port, () => {
         console.log(`✅ Example app listening on port ${app_1.port}`);
     });

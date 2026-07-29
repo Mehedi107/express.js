@@ -1,26 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getDB = exports.connectDB = exports.client = void 0;
-require("dotenv/config");
 const mongodb_1 = require("mongodb");
-const uri = 'mongodb+srv://demoTodo:baVuzued1HIK31dj@cluster0.blfnk.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
-exports.client = new mongodb_1.MongoClient(uri, {
+const uri = "mongodb://demoTodo:demoTodo@cluster0-shard-00-00.blfnk.mongodb.net:27017,cluster0-shard-00-01.blfnk.mongodb.net:27017,cluster0-shard-00-02.blfnk.mongodb.net:27017/?ssl=true&replicaSet=atlas-f6a0ec-shard-0&authSource=admin&appName=Cluster0";
+// Create a MongoClient with a MongoClientOptions object to set the Stable API version
+const client = new mongodb_1.MongoClient(uri, {
     serverApi: {
         version: mongodb_1.ServerApiVersion.v1,
         strict: true,
         deprecationErrors: true,
-    },
+    }
 });
-let db;
-const connectDB = async () => {
-    await exports.client.connect();
-    db = exports.client.db('demoTodoDB');
-    console.log('✅ Connected to MongoDB');
-};
-exports.connectDB = connectDB;
-const getDB = () => {
-    if (!db)
-        throw new Error('❌ DB not connected');
-    return db;
-};
-exports.getDB = getDB;
+async function run() {
+    try {
+        // Connect the client to the server	(optional starting in v4.7)
+        await client.connect();
+        // Send a ping to confirm a successful connection
+        await client.db("admin").command({ ping: 1 });
+        console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    }
+    finally {
+        // Ensures that the client will close when you finish/error
+        await client.close();
+    }
+}
+run().catch(console.dir);
