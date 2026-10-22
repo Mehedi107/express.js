@@ -1,16 +1,15 @@
-import express, { Application, Request, Response } from 'express';
-import { todoRouter } from './todos/todo.route';
+import express, { Application } from 'express';
+import { todosRoute } from './routes/todos/todos.routes';
 
-const app: Application = express();
+const app : Application = express()
+export const port = 5000
 
-// Middleware to parse JSON body
-app.use(express.json());
+app.use(express.json())
 
-app.use('/todo', todoRouter);
-app.use('/todos', todoRouter);
+app.use('/todos', todosRoute)
 
-app.get('/', (req, res) => {
-  res.send('Server is running...');
-});
+app.listen(port, () => {
+  console.log(`✅ Example app listening on port ${port}`)
+})
 
 export default app;
